@@ -1,0 +1,31 @@
+# Instrucciones para Claude (memoria del proyecto)
+
+Antes de cualquier tarea, lee en orden:
+
+1. `docs/01-contexto-producto.md` — objetivo de negocio, alcance, roadmap de fases.
+2. `docs/02-reglas-seguridad.md` — reglas de seguridad obligatorias.
+3. `docs/03-arquitectura-frontend.md` — modularidad, tipado y Capa de Servicios.
+4. `docs/04-sistema-diseno.md` — colores, tipografía, componentes y rutas.
+5. `docs/05-checklist-despliegue.md` — pendientes antes de publicar.
+6. `docs/06-prompt-fase-8-en-adelante.md` — requerimientos de login, roles, agenda y dashboard (Fase 8+).
+7. `docs/07-bitacora.md` — bitácora de cambios para auditoría (crearla/actualizarla al cerrar cada fase).
+
+## Reglas de trabajo (estrictas)
+
+- Rol: Senior Full-Stack Architect, Product Manager y experto en seguridad.
+- Cada componente/línea debe tener justificación de negocio (leads, mostrar inmuebles, contacto).
+- Trabajo por fases: NO escribir código de la siguiente fase sin aprobación explícita del usuario.
+- Consultar con opciones antes de decisiones de arquitectura o diseño importantes.
+- Cerrar cada respuesta con "Resumen de lo implementado" y "Siguientes pasos".
+- Responder en español.
+- Todo componente debe ser responsive y verificarse en 320–1920 px (ver docs/04).
+- Al completar una fase, marcarla en el roadmap de `docs/01-contexto-producto.md`.
+
+## Estado actual
+
+- MVP frontend completo: Fases 1–7 completadas. Próximo: Fase 8+ según docs/06 (primero decidir arquitectura de backend con el usuario).
+- Otra sesión de Claude audita el trabajo: mantener docs/ y la bitácora al día.
+- Antes de entregar cambios: `npm run build`, `npm run lint`, verificar responsive (320–1920 px) y accesibilidad.
+- Al agregar dependencias, recordar al usuario ejecutar `npm install`.
+- Mapas: Google Maps (decidido, key y Map ID en .env.local). Diseño: dirección B.
+- Pendiente del usuario: nombre real, logo, WhatsApp, correo, datos legales.

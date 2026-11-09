@@ -1,0 +1,6 @@
+# Permitir indexación de todo el sitio público.
+User-agent: *
+Allow: /
+
+# TODO(despliegue): cuando exista el backend, servir un sitemap dinámico y descomentar:
+# Sitemap: https://TU-DOMINIO.co/sitemap.xml

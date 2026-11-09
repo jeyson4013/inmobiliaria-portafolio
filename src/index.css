@@ -1,0 +1,59 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource-variable/atkinson-hyperlegible-next';
+
+/* Tokens de diseño · Dirección B "Medellín cálida" (ver docs/04-sistema-diseno.md) */
+@theme {
+  --color-bosque: #1f3b2d;
+  --color-bosque-900: #152a20;
+  --color-montana: #4e7a5a;
+  --color-montana-100: #dfe8dc;
+  --color-guayacan: #e8b23a;
+  --color-guayacan-600: #cf9a22;
+  --color-ladrillo: #a24a2c;
+  --color-niebla: #eff2ea;
+  --color-tierra: #5e5248;
+  --color-linea: #d5dbcf;
+
+  --font-display: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Atkinson Hyperlegible Next Variable', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-niebla font-sans text-bosque antialiased;
+    line-height: 1.6;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-bold text-bosque;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  /* Al saltar a un campo con error, que no quede bajo el header fijo */
+  input,
+  select,
+  textarea,
+  [id] {
+    scroll-margin-top: 6rem;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-guayacan);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
