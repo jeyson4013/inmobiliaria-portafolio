@@ -23,8 +23,11 @@ Antes de cualquier tarea, lee en orden:
 
 ## Estado actual
 
-- MVP frontend completo: Fases 1–7 completadas. Próximo: Fase 8+ según docs/06 (primero decidir arquitectura de backend con el usuario).
-- Otra sesión de Claude audita el trabajo: mantener docs/ y la bitácora al día.
+- MVP frontend completo: Fases 1–7 completadas. Próximo: Fase 8+ según docs/06.
+- Arquitectura decidida: objetivo A (FastAPI + PostgreSQL); AHORA solo demo local sobre el mock (ver docs/01 y docs/03). NO construir backend sin aprobación.
+- Otra sesión de Claude audita el trabajo: mantener docs/ y `docs/07-bitacora.md` al día (entrada por fase con hash de commit).
+- Repo: GitHub privado `jeyson4013/inmobiliaria-medellin` (rama main). Commit/push solo cuando el usuario lo pida.
+- Hook activo: bloquea leer, editar o mencionar en comandos `.env*` (salvo `.env.example`). Nunca leer `.env.local`. Al cerrar cada fase, ejecutar el subagente `security-reviewer`.
 - Antes de entregar cambios: `npm run build`, `npm run lint`, verificar responsive (320–1920 px) y accesibilidad.
 - Al agregar dependencias, recordar al usuario ejecutar `npm install`.
 - Mapas: Google Maps (decidido, key y Map ID en .env.local). Diseño: dirección B.

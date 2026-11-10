@@ -26,6 +26,11 @@
   - `*.mock.ts`: datos en memoria, `Promise` + latencia simulada (300–800 ms) y errores simulados.
   - `*.http.ts`: llamadas reales a la API Python (fase futura).
 - Selección por variable de entorno `VITE_USE_MOCK=true|false` en `services/index.ts`.
+- **F8–F11 en modo demo (decidido 2026-11-09):**
+  - Auth, visitas, agenda y KPIs se implementan primero como `*.mock.ts`, con persistencia en `localStorage` (excepción de `docs/02`).
+  - Sus interfaces y DTOs replican la futura API FastAPI: rutas `/api/v1/...`, snake_case y códigos 401/403/409/429 mapeados a `ApiError`.
+  - Pasar a la opción A = escribir `*.http.ts` + backend; las pantallas no cambian.
+  - Las reglas de negocio (franjas, doble reserva, límites) se repiten en el mock para que la demo se comporte como la real. Su fuente de verdad será el backend.
 - `httpClient` único (fetch envuelto): base URL, timeout, manejo de errores tipado (`ApiError`).
 - **Adapters/mappers**: API (`snake_case`) → dominio (`camelCase`). Los componentes nunca ven el DTO.
 - Respuestas tipadas: `Promise<T>` y listados `Paginated<T>`.

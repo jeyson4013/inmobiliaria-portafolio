@@ -28,3 +28,6 @@ dist-ssr
 .env
 .env.*
 !.env.example
+
+# Claude Code: permisos personales (no compartir)
+.claude/settings.local.json

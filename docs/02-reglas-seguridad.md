@@ -10,6 +10,12 @@
 - Validar formularios con `zod` (UX + primera barrera), longitudes máximas en todo input.
 - Enlaces externos: `rel="noopener noreferrer"`.
 - No guardar tokens ni datos personales en `localStorage`/`sessionStorage`.
+  - **EXCEPCIÓN solo para el modo demo** (`VITE_USE_MOCK=true`, F8–F11): el estado de la demo se guarda en `localStorage`.
+    Incluye usuarios y sesión de demo, visitas y eventos, todos con datos ficticios.
+    Hay un botón "Reiniciar demo" que lo borra y recarga los datos de ejemplo.
+    En producción (`VITE_USE_MOCK=false`) sigue **prohibido**: el código de persistencia vive solo en la implementación mock y nunca en `*.http.ts`.
+  - Credenciales de demo (`admin@demo.co` y un usuario de demo): solo de demostración, públicas por diseño, nunca reales.
+  - La demo no es frontera de seguridad: se marca con un banner "DEMO" visible y no se publica.
 - No loguear datos personales (PII) en consola.
 - `npm audit` antes de cada despliegue; dependencias mínimas y mantenidas.
 - Despliegue con cabeceras: CSP, HSTS, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `frame-ancestors 'none'`.

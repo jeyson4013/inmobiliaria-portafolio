@@ -47,11 +47,25 @@
 - [x] F5 · Ficha del inmueble + Google Maps.
 - [x] F6 · Captura de leads (formulario + WhatsApp).
 - [x] F7 · Calidad: SEO, performance, accesibilidad, seguridad de despliegue (ver `docs/05-checklist-despliegue.md`).
+- [ ] F8 · Autenticación y roles (admin / user) — **modo demo**.
+- [ ] F9 · Agendamiento de visitas (user) — modo demo.
+- [ ] F10 · Agenda del administrador — modo demo.
+- [ ] F11 · Dashboard de KPIs del administrador — modo demo.
+- [ ] Backend FastAPI + PostgreSQL (opción A) — se construye cuando se venda el producto.
+
+Detalle de F8–F11: `docs/06-prompt-fase-8-en-adelante.md`. Historial de cambios: `docs/07-bitacora.md`.
 
 ## Decisiones tomadas
 
 - Diseño: dirección B "Medellín cálida" (ver `docs/04-sistema-diseno.md`).
 - Mapas: **Google Maps** (librería `@vis.gl/react-google-maps`, se instala en F5). Centro inicial: Medellín (lat 6.2442, lng -75.5812, zoom 13); al haber inmuebles, ajustar a sus marcadores. Requiere API key de Google Cloud con facturación activa; capa gratuita ~10.000 cargas/mes por SKU Essentials.
+- **Arquitectura de F8–F11 (decidido 2026-11-09):**
+  - Objetivo: **opción A**, backend propio FastAPI + PostgreSQL (SQLite opcional en desarrollo), según `docs/02`.
+  - Ahora: **opción C, demo local sobre el mock**. El producto aún no está vendido; la prioridad es mostrarlo a clientes.
+  - Los contratos (`src/types` + DTO snake_case) se diseñan para la API de A, para conectar el backend sin rehacer pantallas.
+  - La demo NO es segura ni publicable: banner "DEMO", credenciales solo de demostración y build de producción bloqueado con el mock activo.
+  - Descartada B (Supabase): choca con `docs/02` (sesión en `localStorage`, bcrypt, rate limit no configurable por IP + cuenta) y saca la lógica de Python.
+- Control de versiones: GitHub privado `jeyson4013/inmobiliaria-medellin`, rama `main`.
 
 ## Decisiones pendientes
 
