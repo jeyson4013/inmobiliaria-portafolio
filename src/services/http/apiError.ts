@@ -6,6 +6,7 @@ export type ApiErrorCode =
   | 'UNAUTHORIZED'
   | 'FORBIDDEN'
   | 'NOT_FOUND'
+  | 'CONFLICT'
   | 'RATE_LIMITED'
   | 'SERVER'
   | 'INVALID_RESPONSE'
@@ -48,6 +49,7 @@ const USER_MESSAGES: Record<ApiErrorCode, string> = {
   UNAUTHORIZED: 'Tu sesión expiró. Inicia sesión de nuevo.',
   FORBIDDEN: 'No tienes permiso para realizar esta acción.',
   NOT_FOUND: 'No encontramos lo que buscas.',
+  CONFLICT: 'La información entra en conflicto con un registro existente.',
   RATE_LIMITED: 'Demasiados intentos. Espera un momento e inténtalo de nuevo.',
   SERVER: 'Tuvimos un problema. Inténtalo en unos minutos.',
   INVALID_RESPONSE: 'Recibimos una respuesta inesperada. Inténtalo de nuevo.',

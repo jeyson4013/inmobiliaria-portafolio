@@ -1,11 +1,17 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { NavLink, useLocation } from 'react-router-dom';
+import { MobileAccountLinks } from '@/features/auth/components/MobileAccountLinks';
+import { UserMenu } from '@/features/auth/components/UserMenu';
+import { DemoBanner } from '@/features/demo/DemoBanner';
 import { WhatsAppButton } from '@/features/leads/components/WhatsAppButton';
 import { cn } from '@/utils/cn';
 import { Container } from '../ui/Container';
 import { Logo } from './Logo';
 import { MAIN_NAV } from './navigation';
+
+/** Literal local: en producción (VITE_USE_MOCK=false) el banner de demo se elimina del bundle. */
+const SHOW_DEMO_BANNER = import.meta.env.VITE_USE_MOCK !== 'false';
 
 /** Un enlace está activo si coincide ruta + parámetro de operación. */
 function useIsActive() {
@@ -22,12 +28,13 @@ export function Header() {
 
   const linkClass = (to: string) =>
     cn(
-      'rounded-full px-3 py-2 font-bold transition-colors hover:bg-montana-100',
+      'rounded-full px-3 py-2 font-bold whitespace-nowrap transition-colors hover:bg-montana-100 lg:px-2.5 xl:px-3',
       isActive(to) ? 'bg-montana-100 text-bosque' : 'text-tierra',
     );
 
   return (
     <header className="sticky top-0 z-30 border-b border-linea bg-white/95 backdrop-blur">
+      {SHOW_DEMO_BANNER && <DemoBanner />}
       <Container className="flex h-18 items-center justify-between gap-4">
         <Logo />
 
@@ -40,6 +47,9 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <div className="hidden lg:block">
+            <UserMenu />
+          </div>
           <div className="hidden md:block">
             <WhatsAppButton label="WhatsApp" />
           </div>
@@ -73,6 +83,10 @@ export function Header() {
                 {item.label}
               </NavLink>
             ))}
+            <MobileAccountLinks
+              onNavigate={() => setOpen(false)}
+              linkClassName={cn(linkClass(''), 'rounded-lg py-3 text-lg')}
+            />
           </Container>
         </nav>
       )}

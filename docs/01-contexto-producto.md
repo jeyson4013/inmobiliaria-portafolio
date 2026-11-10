@@ -47,7 +47,7 @@
 - [x] F5 · Ficha del inmueble + Google Maps.
 - [x] F6 · Captura de leads (formulario + WhatsApp).
 - [x] F7 · Calidad: SEO, performance, accesibilidad, seguridad de despliegue (ver `docs/05-checklist-despliegue.md`).
-- [ ] F8 · Autenticación y roles (admin / user) — **modo demo**.
+- [x] F8 · Autenticación y roles (admin / user) — **modo demo**.
 - [ ] F9 · Agendamiento de visitas (user) — modo demo.
 - [ ] F10 · Agenda del administrador — modo demo.
 - [ ] F11 · Dashboard de KPIs del administrador — modo demo.

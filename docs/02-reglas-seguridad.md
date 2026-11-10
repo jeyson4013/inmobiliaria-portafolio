@@ -75,3 +75,55 @@
 - Cumplir Ley 1581 de 2012: checkbox de autorización de tratamiento de datos en todo formulario de lead.
 - Enlace visible a la política de privacidad.
 - Minimizar datos: pedir solo lo necesario para contactar (nombre, teléfono, email, mensaje).
+
+## Autenticación y roles · Fase 8 (modo demo, contrato para FastAPI)
+- **Rol validado en el "servidor":** `MockBackend.authorize()` equivale a `Depends(require_role("admin"))`.
+  - Un `user` con token válido recibe **403** y sin sesión se recibe **401**.
+  - Guards de rutas (`RequireAuth`) = solo UX.
+  - Todo endpoint de admin nuevo DEBE sumarse a `ADMIN_ENDPOINTS` en `src/services/admin/roles.test.ts`.
+- **Registro público:**
+  - El esquema es `.strict()`: enviar `role` falla con 422. Pydantic usará `extra="forbid"`.
+  - Siempre crea `role: 'user'`.
+  - Límite de 5 registros por hora por cliente.
+  - Si el correo ya existe responde 409 con un mensaje no categórico. Para evitar del todo la enumeración hará falta verificar el correo en el backend.
+- **Política de contraseña** (`passwordPolicy.ts`):
+  - Entre 10 y 128 caracteres.
+  - Se rechazan unas 120 contraseñas comunes (español e inglés) y las de un solo carácter repetido.
+  - No puede contener el nombre ni la parte local del correo.
+  - El backend usará una lista ampliada.
+- **Login:**
+  - Mensaje genérico "Correo o contraseña incorrectos" (401), exista o no el correo.
+  - Si el correo no existe se verifica contra un hash de relleno, para igualar el tiempo de respuesta.
+  - Rate limit de 5 intentos por minuto por IP + cuenta y de 20 por minuto por IP (frena el *password spraying*).
+  - Bloqueo progresivo de la cuenta: a los 10 fallos 1 min, a los 15 fallos 5 min, desde los 20 fallos 15 min.
+  - Las claves de rate limit usan el correo escrito, exista o no la cuenta.
+  - Un login correcto reinicia el contador de fallos.
+  - En la demo, la "IP" es el navegador.
+- **Contraseñas en la demo:**
+  - PBKDF2-HMAC-SHA256 con **600.000 iteraciones** y salt aleatorio de 16 bytes por usuario.
+  - La comparación se hace en tiempo constante.
+  - Se rechazan hashes con menos iteraciones.
+  - El backend usará Argon2.
+- **Sesión:**
+  - Access token de 15 min, solo en memoria (`TokenStore`).
+  - Refresh token de 7 días con **rotación** en cada uso. El servidor guarda solo su SHA-256.
+  - Si se reutiliza un refresh ya rotado, se revocan todas las sesiones del usuario.
+  - Cerrar sesión revoca el refresh y el access token.
+  - En la demo, la cookie HttpOnly se simula en `localStorage` (excepción documentada arriba). En producción, la cookie y el CSRF los manejará FastAPI.
+  - `AuthProvider` hace una sola renovación a la vez: dos refresh simultáneos parecerían un robo.
+- **Redirección abierta:** `?volver=` solo acepta rutas internas (`getSafeRedirect`). Cualquier otro valor lleva al inicio del rol.
+  - Se rechaza lo que no empiece por `/`, lo que empiece por `//`, lo que contenga `://` o `\`, los caracteres de control y lo que pase de 512 caracteres.
+- **Bitácora de auditoría** (`auth.login`, `auth.logout`, `auth.login_failed`, `auth.locked`, `demo.reset`):
+  - Registra quién, qué y cuándo.
+  - El correo va completo solo para admins (personal); el de clientes y el de cuentas desconocidas va enmascarado (`j***@correo.co`).
+  - Nunca se guardan contraseñas.
+  - Máximo 500 entradas en la demo.
+- **noindex:** `/ingresar`, `/registro`, `/mi-cuenta`, `/admin/*` y la página 403. El build de demo agrega además `noindex, nofollow` a todo el sitio.
+- **Build:**
+  - `npm run build` **falla** si `VITE_USE_MOCK` no es `false`.
+  - La demo se construye con `npm run build:demo` (`--mode demo`).
+  - Con `VITE_USE_MOCK=false`, el código de la demo (mock, `localStorage`, credenciales y banner) **se elimina del bundle**; verificado con grep.
+  - Para mostrar algo solo en la demo hay que usar el literal `import.meta.env.VITE_USE_MOCK !== 'false'` dentro del propio módulo. Un valor importado de otro chunk no se elimina.
+- **Herramientas de Claude Code:**
+  - Un hook bloquea leer, editar o mencionar en comandos los archivos de entorno con secretos (salvo la plantilla de ejemplo).
+  - El subagente `security-reviewer` revisa cada cierre de fase.

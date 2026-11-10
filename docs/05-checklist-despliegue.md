@@ -23,7 +23,9 @@
 ## 4. Build y seguridad
 
 - [ ] `npm audit` → 0 vulnerabilidades.
-- [ ] `npm run build` sin errores (incluye el chequeo de tipos).
+- [ ] `npm run build` sin errores (incluye el chequeo de tipos). **Con el mock activo el build falla a propósito.** La demo local se construye con `npm run build:demo`, y ese build nunca se publica.
+- [ ] `npm test`: todas las pruebas en verde.
+- [ ] Antes de publicar, confirmar que el bundle no tiene restos de la demo: `grep -r "inmo-demo\|admin@demo.co" dist` debe dar 0 resultados.
 - [ ] `npm run preview` → navegar todo el sitio con las cabeceras de producción; consola sin errores de CSP.
 - [ ] El hosting debe servir `dist/_headers` (cabeceras) y `dist/_redirects` (rutas de la SPA). Netlify y Cloudflare Pages los leen automáticamente; en otro hosting, replicar `security-headers.ts`.
 - [ ] HTTPS activo (HSTS ya está configurado).

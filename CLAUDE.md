@@ -23,12 +23,13 @@ Antes de cualquier tarea, lee en orden:
 
 ## Estado actual
 
-- MVP frontend completo: Fases 1–7 completadas. Próximo: Fase 8+ según docs/06.
+- MVP frontend completo (Fases 1–7) + Fase 8 (auth y roles, modo demo). Próximo: Fase 9 (agendamiento) según docs/06, con aprobación.
 - Arquitectura decidida: objetivo A (FastAPI + PostgreSQL); AHORA solo demo local sobre el mock (ver docs/01 y docs/03). NO construir backend sin aprobación.
 - Otra sesión de Claude audita el trabajo: mantener docs/ y `docs/07-bitacora.md` al día (entrada por fase con hash de commit).
 - Repo: GitHub privado `jeyson4013/inmobiliaria-medellin` (rama main). Commit/push solo cuando el usuario lo pida.
 - Hook activo: bloquea leer, editar o mencionar en comandos `.env*` (salvo `.env.example`). Nunca leer `.env.local`. Al cerrar cada fase, ejecutar el subagente `security-reviewer`.
-- Antes de entregar cambios: `npm run build`, `npm run lint`, verificar responsive (320–1920 px) y accesibilidad.
+- Antes de entregar cambios: `npm test`, `npm run build:demo` (con el mock, `npm run build` FALLA a propósito; verificarlo), `npm run lint`, `npm audit`, responsive (320–1920 px) y accesibilidad (axe).
+- Código solo para la demo: condicionarlo con el literal `import.meta.env.VITE_USE_MOCK !== 'false'` en el propio módulo (si no, queda en el bundle de producción). Todo endpoint de admin nuevo va en `ADMIN_ENDPOINTS` (`roles.test.ts`).
 - Al agregar dependencias, recordar al usuario ejecutar `npm install`.
 - Mapas: Google Maps (decidido, key y Map ID en .env.local). Diseño: dirección B.
 - Pendiente del usuario: nombre real, logo, WhatsApp, correo, datos legales.

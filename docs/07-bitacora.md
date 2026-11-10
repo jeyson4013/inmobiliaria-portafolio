@@ -66,3 +66,122 @@ Registro para auditoría: una entrada por fase o hito. Cada entrada incluye fech
 
 - Aprobación del plan de la Fase 8 (modo demo).
 - Commit de este hito: `docs: decisión de arquitectura, bitácora y automatizaciones` (aprobado por el usuario). El hash se registra en la entrada de la Fase 8.
+
+---
+
+## 2026-11-09 · Fase 8 · Autenticación y roles (modo demo)
+
+### Commits
+
+- Hito previo: `f3db57a` — `docs: decisión de arquitectura, bitácora y automatizaciones` (subido a `origin/main`).
+- Cierre de esta fase: `feat(fase-8): autenticación y roles en modo demo`. Es el commit que contiene esta entrada; su hash se registra en la entrada de la Fase 9 (`git log --oneline`).
+
+### Plan aprobado y ajustes de la auditoría (todos implementados)
+
+1. **Redirección abierta:** `getSafeRedirect` acepta solo rutas internas. Probado con 21 casos unitarios y 2 de interfaz, incluido `?volver=https://evil.com` → `/mi-cuenta`.
+2. **Hook ampliado:** bloquea Read y Grep sobre los archivos de entorno con secretos y los comandos Bash/PowerShell que los mencionen. Probado con 15/15 casos y en vivo (registrado en el hito anterior).
+3. **PBKDF2-SHA256:** 600.000 iteraciones, salt aleatorio de 16 bytes por usuario y rechazo de hashes debilitados (tests).
+4. **Bitácora:** registra `auth.login_failed` y `auth.locked`, además de `auth.login`, `auth.logout` y `demo.reset`.
+5. **noindex:** en `/ingresar`, `/registro`, `/mi-cuenta`, `/admin/*` y el 403. Verificado en el navegador en 6 anchos y en un test.
+
+Decisiones del usuario:
+
+- Vitest + Testing Library + jsdom.
+- `demo1234` solo para las cuentas sembradas.
+- `build` falla con el mock; `build:demo` está permitido.
+- Usuario de demo: `usuario@demo.co`.
+
+### Archivos
+
+- **Nuevos:**
+  - Tipos y config: `src/types/auth.ts`, `src/config/demo.ts`.
+  - Servicios de auth: `src/services/auth/` (`auth.service`, `auth.mock`, `auth.schema`, `auth.dto`, `auth.mapper`, `passwordPolicy`, `tokenStore`).
+  - Servicios de admin: `src/services/admin/` (`auditLog.service`, `auditLog.mock`).
+  - Servicios de demo: `src/services/demo/` (`mockBackend`, `demoDb`, `demoStorage`, `loginThrottle`, `passwordHash`, `demo.service`, `demo.mock`).
+  - Interfaz de auth: `src/features/auth/` (`AuthProvider`, `authContext`, `authMessages`, `accountLinks`, `useAuthRedirect` y los componentes `RequireAuth`, `ForbiddenMessage`, `LoginForm`, `RegisterForm`, `PasswordRequirements`, `DemoAccounts`, `UserMenu`, `MobileAccountLinks`, `AuthPageLayout`).
+  - Otros componentes: `src/features/admin/components/AuditLogList.tsx`, `src/features/demo/DemoBanner.tsx`, `src/components/ui/PasswordField.tsx`.
+  - Páginas: `src/pages/LoginPage.tsx`, `RegisterPage.tsx`, `AccountPage.tsx` y `src/pages/admin/` (`AdminLayout`, `AdminHomePage`, `AuditLogPage`).
+  - Utilidades: `src/utils/safeRedirect.ts`, `src/utils/privacy.ts`.
+  - Pruebas: `src/test/setup.ts`, `src/test/demoServices.ts` y 7 archivos `*.test.ts(x)`.
+- **Modificados:**
+  - `src/App.tsx` (`AuthProvider`) y `src/app/router.tsx` (rutas y guards).
+  - `src/components/layout/Header.tsx` (banner DEMO y cuenta).
+  - `src/config/env.ts` (`USE_MOCK` literal) y `src/services/index.ts` (servicios de auth, bitácora y demo; stub 501 sin mock).
+  - `src/services/http/apiError.ts` y `httpClient.ts` (`CONFLICT`/409) y `src/services/mockUtils.ts` (sin latencia ni errores en modo `test`).
+  - `vite.config.ts` (bloqueo del build, `noindex` en la demo, Vitest) y `package.json` (scripts `build:demo`, `test`, `test:watch`; devDependencies).
+  - `docs/01` (F8 marcada), `docs/02`, `docs/03`, `docs/04`, `docs/05` y `CLAUDE.md`.
+- **Dependencias nuevas (solo desarrollo; las instaló Claude con aprobación del usuario):** `vitest@5.1.0`, `@testing-library/react@16.3.3`, `@testing-library/user-event@14.6.8`, `@testing-library/jest-dom@7.0.1`, `@testing-library/dom@10.4.2` y `jsdom@31.0.0`. En otra máquina hay que ejecutar `npm install`.
+
+### Decisiones y por qué
+
+- **"Servidor" simulado (`MockBackend`) con la misma semántica que FastAPI:**
+  - 401 sin token, 403 por rol validado en el servicio, refresh con rotación y detección de reutilización.
+  - Por qué: las pantallas se conectarán al backend sin cambios y las pruebas de 403 ya existen.
+- **`mutateDemoDb` síncrono, con el trabajo asíncrono antes:**
+  - El hash y los tokens se calculan antes; leer, modificar y guardar ocurre sin `await` en medio.
+  - Por qué: así no se pisan cambios entre operaciones concurrentes.
+- **El rate limit usa el correo escrito (exista o no):**
+  - Por qué: la respuesta es idéntica y no revela qué cuentas hay.
+  - Se agregó un límite de 20/min por IP contra el _password spraying_.
+- **Correos enmascarados en la bitácora para no-admins:**
+  - Por qué: minimización de datos (Ley 1581). El personal (admin) queda identificado con su correo completo.
+- **Un solo refresh a la vez en `AuthProvider`:**
+  - Por qué: con StrictMode, el doble montaje dispararía dos refresh, y el segundo parecería un robo y cerraría la sesión.
+- **Eliminación del código de demo en producción:**
+  - Hallazgo propio durante la fase: con `env.useMock` (leído a través de un objeto) el bundle de producción **incluía credenciales y el mock**.
+  - Corrección: `USE_MOCK` y literales `import.meta.env.VITE_USE_MOCK` en `Header`, `LoginPage` y `RegisterPage`.
+  - Resultado: 0 restos de la demo (verificado con grep, ver pruebas).
+- **Header en 1024–1279 px:** el menú de cuenta muestra solo el ícono; antes, "Todos los inmuebles" se partía en dos líneas (lo detectó la captura en 1024 px).
+- **Contraste AA:** se quitó `opacity-80` de las tarjetas "próximamente" del panel admin (lo detectó axe).
+- **`auth.http.ts` no se escribió:** se hará con el backend real, para no dejar código sin probar.
+
+### Revisión de seguridad (subagente security-reviewer)
+
+- **Cómo se ejecutó:** el tipo `security-reviewer` aún no estaba registrado en la sesión (Claude Code carga los agentes al iniciar). Se ejecutó con un agente general que siguió `.claude/agents/security-reviewer.md` en modo de solo lectura.
+- **Veredicto: APTO.** 0 hallazgos críticos, altos o medios; 5 bajos y 6 informativos.
+- **Corregidos en esta fase:**
+  - **B2:** los refresh revocados se borraban a las 24 h y se perdía la detección de robo. Ahora se conservan hasta su vencimiento (test agregado).
+  - **B3:** el registro calculaba PBKDF2 antes del rate limit. Ahora el límite y el duplicado se comprueban antes y el duplicado se vuelve a comprobar tras el hash (test del 6.º registro agregado).
+  - **B5:** aviso "usa datos ficticios" en `/registro`, solo en la demo y eliminado del bundle de producción.
+  - **I5:** el hash de relleno se precalcula en `ready()`.
+- **Llevados al contrato del backend** (encabezado de `auth.dto.ts`):
+  - **B1:** periodo de gracia del refresh para varias pestañas.
+  - **B2:** familias de tokens.
+  - **I1:** test de CSRF.
+  - **I2:** `token_version`/`jti` para los JWT.
+  - **I3:** alerta por bloqueo del admin.
+  - **I6:** `X-Robots-Tag` y `connect-src`.
+- **I4 (aceptado):** el 409 del registro permite saber qué correos existen, mitigado con el límite de 5/h y un mensaje suavizado. Se elimina del todo con verificación por correo en el backend.
+- **Pendiente de decisión del usuario (cambia la configuración de Claude Code; no se aplicó a pedido de un subagente):**
+  - **B4:** el hook no revisa el parámetro `glob` de Grep ni comodines de shell como `.e?v`.
+  - **Nota de proceso:** el hook bloquea `git check-ignore -v` sobre esos archivos, que el propio revisor pide ejecutar.
+- **Tests agregados tras la revisión:**
+  - Login con campo extra → VALIDATION.
+  - Bloqueo del admin con correo completo y de una cuenta inexistente enmascarado con rol null.
+  - Reinicio de la demo sin sesión.
+  - Reutilización de un refresh rotado hace más de 24 h.
+  - 6.º registro → 429.
+  - `?volver=` con tabulación y rutas codificadas.
+
+### Pruebas (resultado final, sobre el código del commit)
+
+| Comando / verificación                                                                 | Resultado                                                                                                                                                                                                                                                             |
+| -------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm test` (Vitest)                                                                    | **7 archivos, 66/66 pruebas OK** (servicios de auth, roles 403/401, throttle, demoDb/PBKDF2, safeRedirect, guards, flujo de login)                                                                                                                                    |
+| `npm run build`                                                                        | **Falla a propósito** (exit 1): "[seguridad] Build de producción bloqueado: VITE_USE_MOCK no es "false""                                                                                                                                                              |
+| `npm run build:demo`                                                                   | OK; `index.js` 369,70 kB (gzip 114,00 kB); `index.html` con `noindex, nofollow`                                                                                                                                                                                       |
+| `VITE_USE_MOCK=false vite build` (carpeta temporal)                                    | OK; `index.js` 351,78 kB (gzip 108,90 kB). Restos de la demo: credenciales 0, `inmo-demo` 0, `localStorage` 0, banner 0, aviso 0                                                                                                                                      |
+| `npm run lint` (oxlint)                                                                | OK, exit 0                                                                                                                                                                                                                                                            |
+| `npx prettier --check`                                                                 | OK                                                                                                                                                                                                                                                                    |
+| `npm audit`                                                                            | found 0 vulnerabilities                                                                                                                                                                                                                                               |
+| Navegador real (Chrome headless + axe-core 4.14, `vite preview` con CSP de producción) | **42 revisiones** (7 vistas × 320/375/768/1024/1280/1920 px): sin scroll horizontal, sin texto cortado ni header partido, **0 violaciones axe WCAG 2.1 AA**, 0 CSP, 0 errores JS, noindex OK, el user en `/admin` no ve nada de admin, la sesión persiste al recargar |
+| Tests backend                                                                          | N/A (no hay backend todavía)                                                                                                                                                                                                                                          |
+
+Nota: el bundle principal de la demo creció unos 28 kB (≈ 8 kB gzip) respecto a F7 por `AuthProvider`, los esquemas y la lista de contraseñas. En producción crece unos 10 kB (≈ 3 kB gzip).
+
+### Pendientes
+
+- **Decisión del usuario:** endurecer el hook (B4) y permitir `git check-ignore` (nota de proceso).
+- **Observación previa a esta fase (F7):** en el footer, a 1024 px, el correo `contacto@inmobiliariamedellin.co` se parte en la última letra. Es cosmético y no se tocó.
+- **Fase 9 (agendamiento):** requiere aprobación. Toda acción de admin nueva debe sumarse a `ADMIN_ENDPOINTS` y a `AUDIT_ACTIONS`.
+- **Herramienta de QA:** el script de navegador vive fuera del repo (scratchpad). Si se quiere repetible, Playwright quedó pendiente como decisión del usuario.

@@ -36,10 +36,25 @@
 - `ui/`: `Button`, `ButtonLink`, `buttonClasses` (buttonStyles.ts), `Container`, `Badge`, `Spinner`, `StateMessage`, `TextField`, `SelectField`, `ChoiceChips`.
 - `layout/`: `MainLayout`, `Header`, `Footer`, `Logo` (provisional), `MountainRidge`, `PageHeader`, `PageMeta` (title/description por página).
 - `features/leads/components/`: `WhatsAppButton`, `WhatsAppFloatingButton`.
+- `ui/PasswordField`: contraseña con botón mostrar/ocultar (`aria-pressed`) y `hint` libre.
+- `features/auth/components/` (Fase 8):
+  - `LoginForm`, `RegisterForm` y `PasswordRequirements` (requisitos en vivo con ✓).
+  - `DemoAccounts`: tarjeta punteada `montana`, solo en demo.
+  - `UserMenu`: escritorio; entre 1024 y 1279 px solo el ícono.
+  - `MobileAccountLinks`: sección "Cuenta" del menú móvil.
+  - `ForbiddenMessage` (403) y `AuthPageLayout` (formulario + columna de ayuda).
+- `features/admin/components/AuditLogList`: tabla desde `md`, tarjetas en el celular. Las acciones de riesgo (intento fallido, bloqueo) usan `Badge tone="alerta"`.
+- `features/demo/DemoBanner`: franja `bosque-900` con "DEMO" en `guayacan` y "Reiniciar demo"; va dentro del header fijo.
+- **Botones de auth:** variante `primary` (`bosque`). `guayacan` sigue reservado para los CTA de leads.
 
 ## Rutas
 
 `/` · `/inmuebles` (`?operacion=venta|arriendo`, `?comuna=`) · `/inmuebles/:slug` · `/contacto` · `/politica-de-datos` · `*` (404)
+
+Fase 8 (todas con `noindex`):
+- Públicas: `/ingresar` y `/registro`, ambas con `?volver=` (solo rutas internas).
+- Con sesión: `/mi-cuenta`.
+- Solo admin: `/admin` y `/admin/bitacora`. Un `user` ve el 403.
 
 ## Responsive (regla obligatoria)
 

@@ -147,3 +147,32 @@ src/
   - `h2` oculto en los resultados.
   - `dl` válida en la ficha.
   - `StateMessage` con `headingLevel` (h1 en 404).
+
+## Implementado en Fase 8 (auth y roles, modo demo)
+
+- **Contratos:**
+  - `src/types/auth.ts`: `User`, `UserRole`, `AuthSession`, `RegisterInput`, `LoginInput`, `AuditLogEntry` y `AUDIT_ACTIONS`.
+  - `services/auth/auth.dto.ts`: DTO snake_case, con los endpoints FastAPI documentados en el encabezado del archivo.
+- **Servicios** (importar siempre desde `@/services`):
+  - `authService` (`IAuthService`): `register`, `login`, `refresh`, `logout`, `me`.
+  - `auditLogService` (`IAuditLogService`): `list(page, pageSize)`, solo admin.
+  - `demoService` (`IDemoService`): `reset()`, solo en modo demo.
+  - Sin mock, los tres responden un error 501 "pendiente del backend FastAPI".
+- **"Servidor" simulado** (`services/demo/`):
+  - `MockBackend`: autenticación (401), autorización (403), emisión y rotación de sesiones, y bitácora. El reloj es inyectable.
+  - `demoDb.ts`: tablas en snake_case validadas con zod. Si los datos están corruptos se vuelven a sembrar. `mutateDemoDb` hace leer-modificar-guardar en un paso síncrono.
+  - `demoStorage.ts`: único acceso a `localStorage`, con claves `inmo-demo:v1:*`.
+  - `loginThrottle.ts`, `passwordHash.ts`.
+  - Los errores que deben **persistir** el intento (rate limit del registro) se devuelven dentro de `mutateDemoDb`, no se lanzan.
+- **`TokenStore`:** access token en memoria, compartido por los servicios. El futuro `httpClient` lo leerá para la cabecera `Authorization`.
+- **`USE_MOCK`** (`config/env.ts`): literal que Vite reemplaza en el build. Así, con `VITE_USE_MOCK=false` el código de la demo se elimina del bundle (ver docs/02).
+- **UI** (`features/auth`):
+  - `AuthProvider` y `useAuth` (`authContext.ts`): estado `loading | authenticated | anonymous`, restauración al cargar, renovación 1 min antes del vencimiento y una sola renovación a la vez.
+  - `RequireAuth` (con `role` opcional): guard de rutas; muestra `ForbiddenMessage` (403).
+  - `LoginForm`, `RegisterForm`, `PasswordRequirements`, `DemoAccounts`, `UserMenu`, `MobileAccountLinks` y `AuthPageLayout`.
+  - `useAuthRedirect`: aplica `?volver=` con `getSafeRedirect` y `homeFor(user)`.
+- **Admin** (`pages/admin`, carga diferida): `AdminLayout` (menú lateral en escritorio y fila desplazable en el celular), `AdminHomePage` y `AuditLogPage` con `features/admin/components/AuditLogList` (tabla desde `md`, tarjetas en el celular).
+- **`features/demo/DemoBanner`:** franja fija dentro del header con "Reiniciar demo".
+- **Pruebas** (Vitest + Testing Library + jsdom; `npm test`, `npm run test:watch`):
+  - Helper `src/test/demoServices.ts`: servicios aislados con reloj controlable.
+  - En modo `test`, `simulateLatency` y `maybeFail` no actúan (resultados deterministas).
