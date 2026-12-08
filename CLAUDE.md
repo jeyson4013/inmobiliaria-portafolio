@@ -38,8 +38,9 @@ Repo: `jeyson4013/inmobiliaria-portafolio`, rama `main`. El repo `jeyson4013/inm
 - Ningún secreto en el repo. Llaves de AWS solo en GitHub Secrets. Credenciales del admin solo por variables de entorno.
 - Al cerrar cada fase, ejecutar el subagente `security-reviewer` y anotar su veredicto en la bitácora.
 
-## Frontend (hoy en la raíz; pasa a `frontend/` al iniciar la Fase 1)
+## Frontend (`frontend/`)
 
+- Los comandos `npm` se ejecutan dentro de `frontend/`.
 - Verificar antes de entregar: `npm test`, `npm run lint`, `npm run build:demo`, `npm audit`.
   `npm run build` FALLA a propósito con el mock activo: verificarlo.
 - Código solo para la demo: condicionarlo con el literal `import.meta.env.VITE_USE_MOCK !== 'false'` en el propio módulo.

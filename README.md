@@ -10,11 +10,9 @@ administrador).
 
 Documentación completa en [`docs/`](docs/).
 
-## Requisitos
+## Frontend (`frontend/`)
 
-- Node.js 22 LTS (mínimo 20.19)
-
-## Comandos
+Requisitos: Node.js 22 LTS (mínimo 20.19). Los comandos se ejecutan dentro de `frontend/`.
 
 | Comando           | Uso                                                                    |
 | ----------------- | ---------------------------------------------------------------------- |
@@ -25,9 +23,9 @@ Documentación completa en [`docs/`](docs/).
 | `npm run lint`    | Linter (Oxlint)                                                        |
 | `npm run format`  | Formatear con Prettier                                                 |
 
-## Variables de entorno
+### Variables de entorno
 
-Copia `.env.example` como `.env.local`. Todas las variables `VITE_` son públicas: nunca pongas secretos.
+Copia `frontend/.env.example` como `frontend/.env.local`. Todas las variables `VITE_` son públicas: nunca pongas secretos.
 
 ## Antes de publicar
 
