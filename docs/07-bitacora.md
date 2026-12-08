@@ -191,26 +191,26 @@ Nota: el bundle principal de la demo creció unos 28 kB (≈ 8 kB gzip) respecto
 ## 2026-12-08 · Fase previa · Repo nuevo, revisión de secretos y marca
 
 - **Repo nuevo:** `https://github.com/jeyson4013/inmobiliaria-portafolio.git`, rama `main`. Se clonó desde `inmobiliaria-medellin` (último commit `98f71ef`) y se cambió `origin` al repo nuevo. El repo original no se tocó.
-- **Backend objetivo:** Java 25 + Spring Boot 4 + PostgreSQL, en lugar de FastAPI. Contexto y fases en `docs/prompt-portafolio.md`.
+- **Backend objetivo:** Java 25 + Spring Boot 4 + PostgreSQL, en lugar de FastAPI.
 - **Revisión de secretos (historial completo, 3 commits):** 0 llaves de Google Maps, AWS, GitHub, llaves privadas o JWT. Nunca se versionó un `.env`. Solo hay credenciales de demo y de pruebas (públicas por diseño). `.gitignore` ya cubre `.env`, `.env.*` y `*.local`; `.env.example` ya existía sin valores reales.
 - **Marca:** "Guayacán Inmobiliaria", con correo `contacto@example.com`, en `src/config/site.ts`, `index.html`, `README.md` y `public/og-image.png` (regenerada a 1200×630 con las fuentes y colores del proyecto).
 - **Referencias actualizadas:** `package.json` / `package-lock.json` (`inmobiliaria-portafolio`), `CLAUDE.md`, `docs/01` y `.env.example`.
-- **Docs nuevos:** `docs/prompt-portafolio.md`, `docs/plan-backend.md` (borrador; se completa en la Fase 0) y `docs/aprendizajes.md`.
+- **Docs nuevos:** `docs/plan-backend.md` (borrador; se completa en la Fase 0).
 - **Pendiente (pedido del usuario):** entre la Fase 0 y la Fase 1, crear un `CLAUDE.md` nuevo y las skills de `.claude/skills/` (ver `docs/plan-backend.md`).
 - **Notas:** el correo personal del autor aparece en los commits; el usuario decide si usa el correo `noreply` de GitHub para los commits nuevos. Para el mapa, crear una llave de Google Maps propia de este repo, restringida por dominio.
-- Commit: `83f4b83` — `chore: repo nuevo, revisión de secretos y documentación del backend` (primer push a `inmobiliaria-portafolio`, 2026-12-08).
+- Commit: `20e08c7` — `chore: repo nuevo, revisión de secretos y documentación del backend` (primer push a `inmobiliaria-portafolio`, 2026-12-08).
 
 ---
 
 ## 2026-12-08 · Fase 0 · Diagnóstico y plan del backend
 
-- **Archivos:** `docs/plan-backend.md` (plan completo), `docs/aprendizajes.md` (entrada de la Fase 0), `docs/01-contexto-producto.md` (roadmap del backend). Sin código.
+- **Archivos:** `docs/plan-backend.md` (plan completo), `docs/01-contexto-producto.md` (roadmap del backend). Sin código.
 - **Diagnóstico:** el frontend ya define el contrato de la API (`property.dto.ts`, `auth.dto.ts`, `lead.http.ts`, `httpClient.ts`). El backend debe cumplirlo: `snake_case`, `/api/v1`, paginación `{items,total,page,page_size}`, 422 con `field_errors`, 429 con `Retry-After`, refresh en cookie `HttpOnly` con rotación y CSRF.
 - **Hallazgos:** la Fase 3 se divide en 3a/3b/3c porque las pantallas de visitas y agenda no existen; hace falta `POST /events` para las métricas; la cookie `SameSite=Strict` obliga a servir sitio y API con el mismo dominio en AWS (Fase 7); la doble reserva se garantiza con un índice único parcial.
 - **Decisiones del usuario (todas las recomendadas):** D1 carpetas `frontend/` + `backend/` + `lambdas/` + `infra/`; D2 monolito modular + Lambda desacoplada por SQS; D3 Maven; D4 rate limit en memoria (Bucket4j, una instancia; limitación documentada).
 - **Decidido por el prompt:** BCrypt (en lugar de Argon2 de `docs/02`; se actualiza en la Fase 2).
 - **Pruebas:** no aplica (fase sin código).
-- Commit: `a688a5e` — `docs: diagnóstico y plan del backend (fase 0)`.
+- Commit: `16dded1` — `docs: diagnóstico y plan del backend (fase 0)`.
 
 ---
 
@@ -226,4 +226,14 @@ Nota: el bundle principal de la demo creció unos 28 kB (≈ 8 kB gzip) respecto
   - Pendiente: moverlas a `.claude/skills/` (sin commit).
   - Pendiente: actualizar `.claude/agents/security-reviewer.md` (aún menciona FastAPI, Argon2, Pydantic y pytest).
 - **Verificación:** solo documentación; se revisó el diff en busca de secretos (0) y que las rutas citadas existan.
-- Commit: este mismo (ver `git log`).
+- Commit: `45bfd02` — `docs: CLAUDE.md nuevo para el backend Spring Boot`.
+
+---
+
+## 2026-12-08 · Limpieza del historial (notas de trabajo fuera del repo)
+
+- **Decisión del usuario:** las notas de trabajo personales no se publican.
+- **Cambio:** se eliminaron dos archivos de notas de todo el historial con `git filter-branch --index-filter` (commits desde `98f71ef` en adelante). Quedan solo en la copia local y en `.gitignore`.
+- **Hashes nuevos:** `83f4b83` → `20e08c7`, `a688a5e` → `16dded1`, `9bc8320` → `45bfd02`. Esta bitácora ya usa los nuevos.
+- **Publicación:** requiere `git push --force-with-lease` (lo ejecuta el usuario; el entorno de Claude no puede hacer push).
+- Se quitó del plan la columna de tareas para el usuario (se conserva en las notas locales).

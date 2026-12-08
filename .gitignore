@@ -36,3 +36,7 @@ dist-ssr
 .claude/skills/
 docs/skills/
 docs/skills.md
+
+# Notas de trabajo locales (no se versionan)
+docs/prompt-portafolio.md
+docs/aprendizajes.md

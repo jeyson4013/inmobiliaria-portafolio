@@ -1,7 +1,6 @@
 # Plan del backend
 
 > **Estado: aprobado (Fase 0 cerrada el 2026-12-08).** Decisiones: D1 = A, D2 = A, D3 = A, D4 = A (sección 3).
-> Contexto completo y reglas de trabajo en `docs/prompt-portafolio.md`.
 
 ## 1. Diagnóstico del repo (2026-12-08, commit `83f4b83`)
 
@@ -193,21 +192,20 @@ Todo endpoint de admin se agrega a `ADMIN_ENDPOINTS` (`roles.test.ts`) y tiene s
 
 ## 7. Plan por fase
 
-En cada fase: entregables, pruebas, entrada en `docs/07-bitacora.md` y en `docs/aprendizajes.md`.
-"Tú escribes" marca una parte pensada para que la escribas tú y yo la revise.
+En cada fase: entregables, pruebas y entrada en `docs/07-bitacora.md`.
 
-| Fase | Entregables | Tú escribes |
-|---|---|---|
-| **1. Backend base** | Proyecto Spring Boot 4 + Java 25; `docker-compose` con PostgreSQL; Flyway (esquema + semilla de los 12 inmuebles); entidades `users`, `properties`, `visits`; API pública de inmuebles y leads; OpenAPI en `/swagger-ui`; manejo global de errores con el contrato de la sección 1 | La migración y la entidad de `visits` |
-| **2. Seguridad (OWASP)** | Spring Security, JWT, refresh con rotación por familias, CSRF, BCrypt, roles, CORS con allowlist, rate limit y bloqueo, seed del admin por variables de entorno, auditoría; tabla OWASP Top 10 en `docs/02` | La prueba de que un USER recibe 403 en un endpoint de admin |
-| **3a. Conectar el frontend** | `*.http.ts` de auth y auditoría, `httpClient` con `Authorization` y CSRF, `POST /events`, `VITE_API_BASE_URL` al backend, `connect-src` en la CSP | El servicio http de auditoría |
-| **3b. Visitas del usuario** | Franjas disponibles, agendar, "Mis visitas", cancelar, reprogramar; pruebas de doble reserva e IDOR | La validación de "sin fechas pasadas" |
-| **3c. Agenda del admin** | Calendario día/semana/mes + lista en el celular, estados, bloqueos, filtros (librería: se consulta con opciones) | — |
-| **4. Dashboard y SQL** | Consultas con CTEs, window functions y agregaciones; índices; `docs/sql-performance.md` con `EXPLAIN ANALYZE` antes y después; pantalla de KPIs | Una de las consultas con CTE |
-| **5. Pruebas y CI/CD** | JUnit 5 + Mockito, Testcontainers con PostgreSQL, Vitest; GitHub Actions con build y pruebas en cada push (filtros por carpeta) | Una prueba con Testcontainers |
-| **6. Eventos** | Publicar "visita agendada" en SQS (después del commit de la transacción); Lambda que lo consume; todo en LocalStack; reintentos y cola de mensajes fallidos (DLQ) | El handler de la Lambda |
-| **7. AWS** | Guía previa (alerta de presupuesto de 1 USD, usuario IAM, MFA); S3 + CloudFront, contenedor del backend, RDS micro en una zona, API Gateway, SQS + Lambda; script para apagar y borrar todo; `docs/aws-costos.md` | — |
-| **8. Kubernetes (opcional)** | Manifiestos del backend y PostgreSQL para kind o minikube | — |
+| Fase | Entregables |
+|---|---|
+| **1. Backend base** | Proyecto Spring Boot 4 + Java 25; `docker-compose` con PostgreSQL; Flyway (esquema + semilla de los 12 inmuebles); entidades `users`, `properties`, `visits`; API pública de inmuebles y leads; OpenAPI en `/swagger-ui`; manejo global de errores con el contrato de la sección 1 |
+| **2. Seguridad (OWASP)** | Spring Security, JWT, refresh con rotación por familias, CSRF, BCrypt, roles, CORS con allowlist, rate limit y bloqueo, seed del admin por variables de entorno, auditoría; tabla OWASP Top 10 en `docs/02` |
+| **3a. Conectar el frontend** | `*.http.ts` de auth y auditoría, `httpClient` con `Authorization` y CSRF, `POST /events`, `VITE_API_BASE_URL` al backend, `connect-src` en la CSP |
+| **3b. Visitas del usuario** | Franjas disponibles, agendar, "Mis visitas", cancelar, reprogramar; pruebas de doble reserva e IDOR |
+| **3c. Agenda del admin** | Calendario día/semana/mes + lista en el celular, estados, bloqueos, filtros (librería: se consulta con opciones) |
+| **4. Dashboard y SQL** | Consultas con CTEs, window functions y agregaciones; índices; `docs/sql-performance.md` con `EXPLAIN ANALYZE` antes y después; pantalla de KPIs |
+| **5. Pruebas y CI/CD** | JUnit 5 + Mockito, Testcontainers con PostgreSQL, Vitest; GitHub Actions con build y pruebas en cada push (filtros por carpeta) |
+| **6. Eventos** | Publicar "visita agendada" en SQS (después del commit de la transacción); Lambda que lo consume; todo en LocalStack; reintentos y cola de mensajes fallidos (DLQ) |
+| **7. AWS** | Guía previa (alerta de presupuesto de 1 USD, usuario IAM, MFA); S3 + CloudFront, contenedor del backend, RDS micro en una zona, API Gateway, SQS + Lambda; script para apagar y borrar todo; `docs/aws-costos.md` |
+| **8. Kubernetes (opcional)** | Manifiestos del backend y PostgreSQL para kind o minikube |
 
 Notas de versiones (se fijan al iniciar la Fase 1, revisando start.spring.io):
 - Spring Boot 4 usa Spring Framework 7 y Jackson 3, y sus starters son más pequeños: Flyway, por ejemplo, necesita su propio starter.
@@ -223,13 +221,13 @@ Notas de versiones (se fijan al iniciar la Fase 1, revisando start.spring.io):
 ## 9. Pasos pendientes
 
 - [x] **Fase 0:** plan aprobado y D1–D4 elegidas (2026-12-08).
-- [x] **Entre la Fase 0 y la Fase 1 (pedido del usuario, 2026-12-08):** crear un `CLAUDE.md` nuevo
+- [x] **Entre la Fase 0 y la Fase 1 (2026-12-08):** crear un `CLAUDE.md` nuevo
       (el actual viene del repo original y está desactualizado) y skills propias del proyecto en `.claude/skills/`:
   - `spring-convenciones`: convenciones de código Spring Boot del proyecto.
   - `aws-costos`: revisión de costos antes de crear o cambiar recursos de AWS.
   - `sql-performance`: cómo medir y documentar consultas con `EXPLAIN ANALYZE`.
   - `revisar-antes-de-push`: lista de verificación (secretos, pruebas, build, lint) antes de cada push.
-  - `explicar-fase`: actualizar `docs/aprendizajes.md` al cerrar cada fase.
+  - `explicar-fase`: resumen de lo aprendido al cerrar cada fase.
   - Hecho el 2026-12-08. Las skills son locales (en `.gitignore`, no se suben). Falta moverlas de `docs/skills/` a `.claude/skills/` y actualizar el subagente `security-reviewer` (ver `CLAUDE.md`).
 - [ ] Mover el frontend a `frontend/` (D1 = A) como primer paso de la Fase 1, antes de crear `backend/`.
 - [ ] **Fases 1–8:** según la sección 7, una por una y con aprobación.

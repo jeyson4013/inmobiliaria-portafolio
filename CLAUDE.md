@@ -6,7 +6,7 @@ Repo: `jeyson4013/inmobiliaria-portafolio`, rama `main`. El repo `jeyson4013/inm
 
 ## Antes de cualquier tarea, leer en orden
 
-1. `docs/prompt-portafolio.md`: objetivo, reglas de trabajo y fases del backend.
+1. `docs/prompt-portafolio.md` (local, no versionado): objetivo, reglas de trabajo y fases del backend.
 2. `docs/plan-backend.md`: plan aprobado (decisiones D1–D4, contrato de la API, módulos, modelo de datos, endpoints).
 3. `docs/07-bitacora.md`: última entrada = estado real del proyecto.
 4. Según la tarea: `docs/02-reglas-seguridad.md` (seguridad), `docs/03-arquitectura-frontend.md` (frontend),
@@ -19,7 +19,7 @@ Repo: `jeyson4013/inmobiliaria-portafolio`, rama `main`. El repo `jeyson4013/inm
 - **Fases estrictas:** no escribir código de la siguiente fase sin aprobación explícita del usuario.
 - **Preguntar solo lo necesario:** decisiones grandes de arquitectura o diseño (dar opciones y esperar la elección) y
   acciones irreversibles. Lo demás: decidir con criterio, anotarlo en la bitácora y seguir.
-- Cuando una tarea sea buena para aprender, dejar que el usuario escriba esa parte y revisarla (el plan marca cuáles).
+- Algunas partes las escribe el usuario (lista en `docs/prompt-portafolio.md`): dejárselas y revisarlas.
 - Todo componente de UI: responsive (320–1920 px) y accesible (axe sin problemas).
 
 ## Commits
@@ -65,8 +65,9 @@ Repo: `jeyson4013/inmobiliaria-portafolio`, rama `main`. El repo `jeyson4013/inm
 
 ## Estado actual
 
-- Fase 0 cerrada (plan aprobado, commit `a688a5e`). `CLAUDE.md` y skills creados (2026-12-08).
-- Las skills son locales (ignoradas por git): no hacer commit de `.claude/skills/`, `docs/skills/` ni `docs/skills.md`.
+- Fase 0 cerrada (plan aprobado, commit `16dded1`). `CLAUDE.md` y skills creados (2026-12-08).
+- Archivos locales (en `.gitignore`, nunca hacer commit): `.claude/skills/`, `docs/skills/`, `docs/skills.md`,
+  `docs/prompt-portafolio.md` y `docs/aprendizajes.md`.
 - **Pendiente antes de la Fase 1:** mover `docs/skills/` a `.claude/skills/` (sin commit) y
   actualizar `.claude/agents/security-reviewer.md` de FastAPI/Argon2/Pydantic/pytest a Spring Security/BCrypt/Bean Validation/`./mvnw verify`.
   Ambos requieren escribir en `.claude/`, que solo se puede hacer desde Claude Code local (VS Code) o a mano.
