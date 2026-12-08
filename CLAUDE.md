@@ -23,10 +23,12 @@ Antes de cualquier tarea, lee en orden:
 
 ## Estado actual
 
-- MVP frontend completo (Fases 1–7) + Fase 8 (auth y roles, modo demo). Próximo: Fase 9 (agendamiento) según docs/06, con aprobación.
-- Arquitectura decidida: objetivo A (FastAPI + PostgreSQL); AHORA solo demo local sobre el mock (ver docs/01 y docs/03). NO construir backend sin aprobación.
+- Leer primero `docs/prompt-portafolio.md` (objetivo, reglas y fases) y `docs/plan-backend.md`. El repo `jeyson4013/inmobiliaria-medellin` NO se toca (este es una copia independiente).
+- MVP frontend completo (Fases 1–7 + 8: auth y roles en modo demo). Próximo: **Fase 0 (diagnóstico del backend)**, con aprobación. Marca: Guayacán Inmobiliaria.
+- Arquitectura: backend Java 25 + Spring Boot 4 + PostgreSQL (reemplaza a FastAPI). NO construir backend sin aprobación.
+- Mantener `docs/aprendizajes.md` (una entrada por fase con 3 preguntas de entrevista).
 - Otra sesión de Claude audita el trabajo: mantener docs/ y `docs/07-bitacora.md` al día (entrada por fase con hash de commit).
-- Repo: GitHub privado `jeyson4013/inmobiliaria-medellin` (rama main). Commit/push solo cuando el usuario lo pida.
+- Repo: GitHub `jeyson4013/inmobiliaria-portafolio` (rama main). Commit/push solo cuando el usuario lo pida.
 - Hook activo: bloquea leer, editar o mencionar en comandos `.env*` (salvo `.env.example`). Nunca leer `.env.local`. Al cerrar cada fase, ejecutar el subagente `security-reviewer`.
 - Antes de entregar cambios: `npm test`, `npm run build:demo` (con el mock, `npm run build` FALLA a propósito; verificarlo), `npm run lint`, `npm audit`, responsive (320–1920 px) y accesibilidad (axe).
 - Código solo para la demo: condicionarlo con el literal `import.meta.env.VITE_USE_MOCK !== 'false'` en el propio módulo (si no, queda en el bundle de producción). Todo endpoint de admin nuevo va en `ADMIN_ENDPOINTS` (`roles.test.ts`).

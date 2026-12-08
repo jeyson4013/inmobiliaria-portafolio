@@ -65,7 +65,8 @@ Detalle de F8–F11: `docs/06-prompt-fase-8-en-adelante.md`. Historial de cambio
   - Los contratos (`src/types` + DTO snake_case) se diseñan para la API de A, para conectar el backend sin rehacer pantallas.
   - La demo NO es segura ni publicable: banner "DEMO", credenciales solo de demostración y build de producción bloqueado con el mock activo.
   - Descartada B (Supabase): choca con `docs/02` (sesión en `localStorage`, bcrypt, rate limit no configurable por IP + cuenta) y saca la lógica de Python.
-- Control de versiones: GitHub privado `jeyson4013/inmobiliaria-medellin`, rama `main`.
+- Control de versiones: GitHub `jeyson4013/inmobiliaria-portafolio`, rama `main`.
+- **Backend (decidido 2026-12-08):** **Java 25 + Spring Boot 4 + PostgreSQL**; reemplaza la opción FastAPI. Ver `docs/plan-backend.md`.
 
 ## Decisiones pendientes
 

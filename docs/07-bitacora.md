@@ -185,3 +185,17 @@ Nota: el bundle principal de la demo creció unos 28 kB (≈ 8 kB gzip) respecto
 - **Observación previa a esta fase (F7):** en el footer, a 1024 px, el correo `contacto@inmobiliariamedellin.co` se parte en la última letra. Es cosmético y no se tocó.
 - **Fase 9 (agendamiento):** requiere aprobación. Toda acción de admin nueva debe sumarse a `ADMIN_ENDPOINTS` y a `AUDIT_ACTIONS`.
 - **Herramienta de QA:** el script de navegador vive fuera del repo (scratchpad). Si se quiere repetible, Playwright quedó pendiente como decisión del usuario.
+
+---
+
+## 2026-12-08 · Fase previa · Repo nuevo, revisión de secretos y marca
+
+- **Repo nuevo:** `https://github.com/jeyson4013/inmobiliaria-portafolio.git`, rama `main`. Se clonó desde `inmobiliaria-medellin` (último commit `98f71ef`) y se cambió `origin` al repo nuevo. El repo original no se tocó.
+- **Backend objetivo:** Java 25 + Spring Boot 4 + PostgreSQL, en lugar de FastAPI. Contexto y fases en `docs/prompt-portafolio.md`.
+- **Revisión de secretos (historial completo, 3 commits):** 0 llaves de Google Maps, AWS, GitHub, llaves privadas o JWT. Nunca se versionó un `.env`. Solo hay credenciales de demo y de pruebas (públicas por diseño). `.gitignore` ya cubre `.env`, `.env.*` y `*.local`; `.env.example` ya existía sin valores reales.
+- **Marca:** "Guayacán Inmobiliaria", con correo `contacto@example.com`, en `src/config/site.ts`, `index.html`, `README.md` y `public/og-image.png` (regenerada a 1200×630 con las fuentes y colores del proyecto).
+- **Referencias actualizadas:** `package.json` / `package-lock.json` (`inmobiliaria-portafolio`), `CLAUDE.md`, `docs/01` y `.env.example`.
+- **Docs nuevos:** `docs/prompt-portafolio.md`, `docs/plan-backend.md` (borrador; se completa en la Fase 0) y `docs/aprendizajes.md`.
+- **Pendiente (pedido del usuario):** entre la Fase 0 y la Fase 1, crear un `CLAUDE.md` nuevo y las skills de `.claude/skills/` (ver `docs/plan-backend.md`).
+- **Notas:** el correo personal del autor aparece en los commits; el usuario decide si usa el correo `noreply` de GitHub para los commits nuevos. Para el mapa, crear una llave de Google Maps propia de este repo, restringida por dominio.
+- Commit: pendiente (primer push con aprobación del usuario).

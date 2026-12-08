@@ -1,6 +1,6 @@
 /**
  * Datos de la marca y canales de contacto. Un solo lugar para cambiarlos.
- * TODO(usuario): reemplazar nombre, correo, teléfono y dirección por los reales.
+ * El correo usa example.com (dominio reservado) hasta definir el dominio propio.
  */
 const raw: Partial<ImportMetaEnv> = import.meta.env ?? {};
 
@@ -8,10 +8,10 @@ const raw: Partial<ImportMetaEnv> = import.meta.env ?? {};
 const whatsappNumber = (raw.VITE_WHATSAPP_NUMBER ?? '573000000000').replace(/\D/g, '');
 
 export const site = {
-  name: 'Inmobiliaria Medellín',
+  name: 'Guayacán Inmobiliaria',
   tagline: 'Apartamentos en venta y arriendo en Medellín',
   city: 'Medellín, Antioquia',
-  email: 'contacto@inmobiliariamedellin.co',
+  email: 'contacto@example.com',
   whatsappNumber,
   /** Teléfono para mostrar (formato legible). */
   phoneDisplay: `+${whatsappNumber.slice(0, 2)} ${whatsappNumber.slice(2, 5)} ${whatsappNumber.slice(5, 8)} ${whatsappNumber.slice(8)}`,

@@ -1,6 +1,14 @@
-# Inmobiliaria Medellín · MVP Frontend
+# Guayacán Inmobiliaria
 
-Showroom virtual 24/7 de apartamentos en Medellín. Contexto completo en [`docs/`](docs/).
+Plataforma web para mostrar apartamentos en venta y arriendo en Medellín: catálogo con filtros, ficha
+de cada inmueble con mapa, contacto por WhatsApp y formulario, y cuentas con roles (cliente y
+administrador).
+
+- **Frontend:** React + TypeScript + Tailwind.
+- **Backend (en desarrollo):** Java 25 + Spring Boot 4 + PostgreSQL. Hoja de ruta en
+  [`docs/plan-backend.md`](docs/plan-backend.md).
+
+Documentación completa en [`docs/`](docs/).
 
 ## Requisitos
 
