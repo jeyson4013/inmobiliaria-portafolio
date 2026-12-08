@@ -237,3 +237,36 @@ Nota: el bundle principal de la demo creció unos 28 kB (≈ 8 kB gzip) respecto
 - **Hashes nuevos:** `83f4b83` → `20e08c7`, `a688a5e` → `16dded1`, `9bc8320` → `45bfd02`. Esta bitácora ya usa los nuevos.
 - **Publicación:** requiere `git push --force-with-lease` (lo ejecuta el usuario; el entorno de Claude no puede hacer push).
 - Se quitó del plan la columna de tareas para el usuario (se conserva en las notas locales).
+
+---
+
+## 2026-12-08 · Fase 1 (en curso) · Backend base
+
+### Paso 1: frontend a `frontend/` (en `main`)
+
+- `git mv` de todo el frontend (se conserva el historial). Ajustes: `.vscode/settings.json` (`typescript.tsdk`), `README.md`, `CLAUDE.md`.
+- Verificación desde `frontend/`: 66 pruebas OK, lint 0 avisos, `build:demo` OK, `build` falla con el mock (esperado), `npm audit` 0.
+- Commit: `876189c`.
+
+### Paso 2: backend base (rama `fase-1-backend`)
+
+- **Stack:** Spring Boot 4.2.0, Java 25, Maven, PostgreSQL 17, Flyway, springdoc-openapi 3.2.0, Testcontainers.
+- **Estructura:** monolito modular `co.inmobiliaria.{shared, properties, leads, users}`, cada módulo con `api`, `application`, `domain`, `infrastructure`. `leads` consulta inmuebles por `PropertyQueryService`, sin usar el repositorio ni la entidad de otro módulo.
+- **Base de datos:**
+  - `V1__esquema_inicial.sql`: `users`, `properties`, `property_images`, `property_amenities`, `leads`, con `CHECK`, `UNIQUE` y `FK`. Sin índices de rendimiento (se agregan midiendo en la Fase 4).
+  - `db/seed/R__inmuebles_ejemplo.sql`: los 12 inmuebles del mock, generados desde `frontend/src/mocks/data/properties.ts`. Solo en los perfiles `dev` y `test`.
+- **API (contrato del frontend):**
+  - `GET /api/v1/properties` (filtros, orden con allowlist, paginación 1–50), `/{id}`, `/by-slug/{slug}`, `/featured` y `POST /api/v1/leads` (honeypot, celular normalizado, inmueble existente).
+  - JSON en `snake_case` y campos desconocidos rechazados.
+  - Errores RFC 9457: 422 con `field_errors`, 404 y 409.
+  - Búsqueda sin tildes con `unaccent`.
+- **Infraestructura:** `backend/Dockerfile` (dos etapas, usuario sin privilegios, healthcheck), `infra/docker-compose.yml` (PostgreSQL + backend, puertos solo en `127.0.0.1`), `.env.example` sin valores.
+- **Pruebas escritas:** 3 unitarias (`PhoneNormalizer`, `toSnakeCase`, normalización y escape de LIKE) y 2 de integración con Testcontainers (`PropertyApiIT`: 8 casos; `LeadApiIT`: 5 casos).
+- **Verificado en el entorno de Claude:**
+  - El esquema y la semilla se ejecutaron en PostgreSQL 17 real (PGlite + `unaccent`): carga idempotente, búsqueda sin tildes y 6 restricciones rechazando datos inválidos.
+  - Los valores esperados de las pruebas se calcularon contra esa base de datos.
+  - Sintaxis de los 46 archivos Java OK con `javac`.
+- **No verificado aún:** compilación completa y `mvn verify`. El entorno de Claude no tiene acceso a Maven Central, JDK 25 ni Docker. Lo ejecuta el usuario.
+- **Parte del usuario:** `V2__visitas.sql` + entidad `Visit` (guía local en `docs/notas/`).
+- Commit: ver `git log` de la rama `fase-1-backend`.
+

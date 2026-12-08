@@ -56,7 +56,7 @@
 ### Roadmap del backend (detalle en `docs/plan-backend.md`)
 
 - [x] B0 · Diagnóstico y plan (2026-12-08): monolito modular + Lambda, carpetas `frontend/` + `backend/`, Maven, rate limit en memoria.
-- [ ] B1 · Backend base (Spring Boot, PostgreSQL, Flyway, OpenAPI, errores).
+- [ ] B1 · Backend base (Spring Boot, PostgreSQL, Flyway, OpenAPI, errores) — en curso.
 - [ ] B2 · Seguridad (OWASP): JWT, roles, BCrypt, CORS, rate limit.
 - [ ] B3 · Conectar el frontend (3a), visitas del usuario (3b), agenda del admin (3c).
 - [ ] B4 · Dashboard con SQL avanzado y optimización.

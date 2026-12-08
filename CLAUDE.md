@@ -51,7 +51,9 @@ Repo: `jeyson4013/inmobiliaria-portafolio`, rama `main`. El repo `jeyson4013/inm
 ## Backend (`backend/`, desde la Fase 1)
 
 - Convenciones: skill `spring-convenciones`. El contrato de la API está en la sección 1 de `docs/plan-backend.md`.
-- Verificar antes de entregar: `./mvnw verify` (pruebas + build) dentro de `backend/`.
+- Verificar antes de entregar: `mvn verify` (pruebas + build) dentro de `backend/`. Sin JDK local: comando con Docker del README.
+- Versiones: Spring Boot 4.2.0, springdoc 3.2.0, PostgreSQL 17 (Docker y Testcontainers). Paquete raíz `co.inmobiliaria`.
+- Levantar en local: `docker compose -f infra/docker-compose.yml up --build` (requiere `infra/.env`).
 - Consultas de métricas e índices: skill `sql-performance`.
 - Cualquier recurso de AWS: skill `aws-costos` ANTES de crearlo.
 
@@ -72,5 +74,7 @@ Repo: `jeyson4013/inmobiliaria-portafolio`, rama `main`. El repo `jeyson4013/inm
 - **Pendiente antes de la Fase 1:** mover `docs/skills/` a `.claude/skills/` (sin commit) y
   actualizar `.claude/agents/security-reviewer.md` de FastAPI/Argon2/Pydantic/pytest a Spring Security/BCrypt/Bean Validation/`./mvnw verify`.
   Ambos requieren escribir en `.claude/`, que solo se puede hacer desde Claude Code local (VS Code) o a mano.
-- Próximo: **Fase 1 (backend base)**, con aprobación. Primer paso: mover el frontend a `frontend/` con `git mv`.
+- **Fase 1 en curso** (rama `fase-1-backend`): frontend movido a `frontend/` (en `main`); backend base escrito.
+  Pendiente: compilar y pasar `mvn verify` en la máquina del usuario, y la parte del usuario (`visits`,
+  guía local en `docs/notas/`). Al pasar todo: cerrar la fase y fusionar en `main`.
 - Mapas: Google Maps (key y Map ID en `.env.local`, que nunca se lee). Diseño: dirección B "Medellín cálida".

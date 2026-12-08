@@ -207,7 +207,8 @@ En cada fase: entregables, pruebas y entrada en `docs/07-bitacora.md`.
 | **7. AWS** | Guía previa (alerta de presupuesto de 1 USD, usuario IAM, MFA); S3 + CloudFront, contenedor del backend, RDS micro en una zona, API Gateway, SQS + Lambda; script para apagar y borrar todo; `docs/aws-costos.md` |
 | **8. Kubernetes (opcional)** | Manifiestos del backend y PostgreSQL para kind o minikube |
 
-Notas de versiones (se fijan al iniciar la Fase 1, revisando start.spring.io):
+Versiones fijadas en la Fase 1 (2026-12-08): Spring Boot **4.2.0**, Java 25, springdoc-openapi **3.2.0**, PostgreSQL **17**
+(Docker Compose y Testcontainers), Testcontainers según el BOM de Spring Boot. Notas:
 - Spring Boot 4 usa Spring Framework 7 y Jackson 3, y sus starters son más pequeños: Flyway, por ejemplo, necesita su propio starter.
 - springdoc-openapi y Testcontainers deben usar las versiones compatibles con Spring Boot 4.
 
@@ -229,7 +230,9 @@ Notas de versiones (se fijan al iniciar la Fase 1, revisando start.spring.io):
   - `revisar-antes-de-push`: lista de verificación (secretos, pruebas, build, lint) antes de cada push.
   - `explicar-fase`: resumen de lo aprendido al cerrar cada fase.
   - Hecho el 2026-12-08. Las skills son locales (en `.gitignore`, no se suben). Falta moverlas de `docs/skills/` a `.claude/skills/` y actualizar el subagente `security-reviewer` (ver `CLAUDE.md`).
-- [ ] Mover el frontend a `frontend/` (D1 = A) como primer paso de la Fase 1, antes de crear `backend/`.
+- [x] Mover el frontend a `frontend/` (D1 = A), commit `876189c`.
+- [ ] **Fase 1 en curso:** backend base escrito en la rama `fase-1-backend`. Falta compilarlo y pasar `mvn verify`
+      (el entorno de Claude no tiene acceso a Maven Central ni JDK 25) y la tabla y entidad de `visits`.
 - [ ] **Fases 1–8:** según la sección 7, una por una y con aprobación.
 
 ## 10. Capacidades técnicas y dónde queda la evidencia

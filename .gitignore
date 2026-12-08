@@ -40,3 +40,7 @@ docs/skills.md
 # Notas de trabajo locales (no se versionan)
 docs/prompt-portafolio.md
 docs/aprendizajes.md
+docs/notas/
+
+# Backend (Maven)
+target/

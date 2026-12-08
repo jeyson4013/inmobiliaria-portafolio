@@ -1,0 +1,8 @@
+# Perfil de desarrollo local (Docker Compose). Agrega los datos de ejemplo.
+spring:
+  flyway:
+    locations: classpath:db/migration,classpath:db/seed
+
+logging:
+  level:
+    co.inmobiliaria: debug

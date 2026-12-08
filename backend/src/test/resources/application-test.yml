@@ -1,0 +1,4 @@
+# Perfil de pruebas: la base de datos la crea Testcontainers; se cargan los inmuebles de ejemplo.
+spring:
+  flyway:
+    locations: classpath:db/migration,classpath:db/seed
