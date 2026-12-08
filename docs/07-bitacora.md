@@ -210,4 +210,20 @@ Nota: el bundle principal de la demo creció unos 28 kB (≈ 8 kB gzip) respecto
 - **Decisiones del usuario (todas las recomendadas):** D1 carpetas `frontend/` + `backend/` + `lambdas/` + `infra/`; D2 monolito modular + Lambda desacoplada por SQS; D3 Maven; D4 rate limit en memoria (Bucket4j, una instancia; limitación documentada).
 - **Decidido por el prompt:** BCrypt (en lugar de Argon2 de `docs/02`; se actualiza en la Fase 2).
 - **Pruebas:** no aplica (fase sin código).
-- Commit: pendiente.
+- Commit: `a688a5e` — `docs: diagnóstico y plan del backend (fase 0)`.
+
+---
+
+## 2026-12-08 · Entre Fase 0 y Fase 1 · CLAUDE.md nuevo y skills del proyecto
+
+- **`CLAUDE.md` reescrito:** orden de lectura (prompt, plan, bitácora), reglas de trabajo, seguridad, comandos de frontend y backend, pasos de cierre de fase y estado actual. Quita las referencias a FastAPI y a las fases F9–F11.
+- **Decisiones del usuario:**
+  - Claude hace los commits (y el push si hay credenciales).
+  - Preguntar solo lo necesario: decisiones grandes de arquitectura o diseño y acciones irreversibles.
+- **Skills** (`spring-convenciones`, `sql-performance`, `aws-costos`, `revisar-antes-de-push`, `explicar-fase`) e índice `docs/skills.md`.
+  - **Decisión del usuario:** son herramientas de trabajo locales y **no se versionan** (`.gitignore`: `.claude/skills/`, `docs/skills/`, `docs/skills.md`).
+- **Limitación:** la sesión remota no puede escribir en `.claude/` (carpeta protegida). Las skills quedan en `docs/skills/`.
+  - Pendiente: moverlas a `.claude/skills/` (sin commit).
+  - Pendiente: actualizar `.claude/agents/security-reviewer.md` (aún menciona FastAPI, Argon2, Pydantic y pytest).
+- **Verificación:** solo documentación; se revisó el diff en busca de secretos (0) y que las rutas citadas existan.
+- Commit: este mismo (ver `git log`).

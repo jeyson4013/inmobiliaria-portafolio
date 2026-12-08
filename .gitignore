@@ -31,3 +31,8 @@ dist-ssr
 
 # Claude Code: permisos personales (no compartir)
 .claude/settings.local.json
+
+# Skills de Claude Code: herramientas de trabajo locales, no se versionan
+.claude/skills/
+docs/skills/
+docs/skills.md

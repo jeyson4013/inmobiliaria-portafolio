@@ -223,13 +223,14 @@ Notas de versiones (se fijan al iniciar la Fase 1, revisando start.spring.io):
 ## 9. Pasos pendientes
 
 - [x] **Fase 0:** plan aprobado y D1–D4 elegidas (2026-12-08).
-- [ ] **Entre la Fase 0 y la Fase 1 (pedido del usuario, 2026-12-08):** crear un `CLAUDE.md` nuevo
+- [x] **Entre la Fase 0 y la Fase 1 (pedido del usuario, 2026-12-08):** crear un `CLAUDE.md` nuevo
       (el actual viene del repo original y está desactualizado) y skills propias del proyecto en `.claude/skills/`:
   - `spring-convenciones`: convenciones de código Spring Boot del proyecto.
   - `aws-costos`: revisión de costos antes de crear o cambiar recursos de AWS.
   - `sql-performance`: cómo medir y documentar consultas con `EXPLAIN ANALYZE`.
   - `revisar-antes-de-push`: lista de verificación (secretos, pruebas, build, lint) antes de cada push.
   - `explicar-fase`: actualizar `docs/aprendizajes.md` al cerrar cada fase.
+  - Hecho el 2026-12-08. Las skills son locales (en `.gitignore`, no se suben). Falta moverlas de `docs/skills/` a `.claude/skills/` y actualizar el subagente `security-reviewer` (ver `CLAUDE.md`).
 - [ ] Mover el frontend a `frontend/` (D1 = A) como primer paso de la Fase 1, antes de crear `backend/`.
 - [ ] **Fases 1–8:** según la sección 7, una por una y con aprobación.
 

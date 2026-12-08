@@ -1,37 +1,74 @@
 # Instrucciones para Claude (memoria del proyecto)
 
-Antes de cualquier tarea, lee en orden:
+Plataforma inmobiliaria para Medellín (marca: Guayacán Inmobiliaria). Frontend React + TypeScript + Tailwind
+(completo, F1–F8) y backend Java 25 + Spring Boot 4 + PostgreSQL (en construcción por fases).
+Repo: `jeyson4013/inmobiliaria-portafolio`, rama `main`. El repo `jeyson4013/inmobiliaria-medellin` NO se toca.
 
-1. `docs/01-contexto-producto.md` — objetivo de negocio, alcance, roadmap de fases.
-2. `docs/02-reglas-seguridad.md` — reglas de seguridad obligatorias.
-3. `docs/03-arquitectura-frontend.md` — modularidad, tipado y Capa de Servicios.
-4. `docs/04-sistema-diseno.md` — colores, tipografía, componentes y rutas.
-5. `docs/05-checklist-despliegue.md` — pendientes antes de publicar.
-6. `docs/06-prompt-fase-8-en-adelante.md` — requerimientos de login, roles, agenda y dashboard (Fase 8+).
-7. `docs/07-bitacora.md` — bitácora de cambios para auditoría (crearla/actualizarla al cerrar cada fase).
+## Antes de cualquier tarea, leer en orden
 
-## Reglas de trabajo (estrictas)
+1. `docs/prompt-portafolio.md`: objetivo, reglas de trabajo y fases del backend.
+2. `docs/plan-backend.md`: plan aprobado (decisiones D1–D4, contrato de la API, módulos, modelo de datos, endpoints).
+3. `docs/07-bitacora.md`: última entrada = estado real del proyecto.
+4. Según la tarea: `docs/02-reglas-seguridad.md` (seguridad), `docs/03-arquitectura-frontend.md` (frontend),
+   `docs/04-sistema-diseno.md` (UI), `docs/05-checklist-despliegue.md` (publicar), `docs/01-contexto-producto.md` (negocio y roadmap).
+5. Skills del proyecto: índice en `docs/skills.md`.
 
-- Rol: Senior Full-Stack Architect, Product Manager y experto en seguridad.
-- Cada componente/línea debe tener justificación de negocio (leads, mostrar inmuebles, contacto).
-- Trabajo por fases: NO escribir código de la siguiente fase sin aprobación explícita del usuario.
-- Consultar con opciones antes de decisiones de arquitectura o diseño importantes.
-- Cerrar cada respuesta con "Resumen de lo implementado" y "Siguientes pasos".
-- Responder en español.
-- Todo componente debe ser responsive y verificarse en 320–1920 px (ver docs/04).
-- Al completar una fase, marcarla en el roadmap de `docs/01-contexto-producto.md`.
+## Reglas de trabajo
+
+- Responder en español, claro y sencillo. Cerrar cada respuesta con "Resumen de lo implementado" y "Siguientes pasos".
+- **Fases estrictas:** no escribir código de la siguiente fase sin aprobación explícita del usuario.
+- **Preguntar solo lo necesario:** decisiones grandes de arquitectura o diseño (dar opciones y esperar la elección) y
+  acciones irreversibles. Lo demás: decidir con criterio, anotarlo en la bitácora y seguir.
+- Cuando una tarea sea buena para aprender, dejar que el usuario escriba esa parte y revisarla (el plan marca cuáles).
+- Todo componente de UI: responsive (320–1920 px) y accesible (axe sin problemas).
+
+## Commits
+
+- **Claude hace los commits** (autorizado por el usuario el 2026-12-08): al cerrar cada paso o fase, después de pasar
+  la skill `revisar-antes-de-push`.
+- Mensajes en español con formato convencional: `feat(backend): ...`, `fix(frontend): ...`, `docs: ...`, `chore: ...`, `test: ...`.
+  Sin nombres de marca en el mensaje.
+- Push: si hay credenciales de GitHub disponibles, hacer push; si no, dejar el commit local y avisar al usuario que ejecute `git push`.
+- Nunca `git push --force` sin pedirlo al usuario. Nunca reescribir commits que ya estén en GitHub.
+
+## Seguridad (no negociable)
+
+- Hook activo: bloquea leer, editar o mencionar en comandos los archivos `.env*` (salvo `.env.example`). Nunca leer `.env.local`.
+  Si falta una variable, agregarla sin valor al `.env.example` correspondiente y pedir al usuario que la complete.
+- Ningún secreto en el repo. Llaves de AWS solo en GitHub Secrets. Credenciales del admin solo por variables de entorno.
+- Al cerrar cada fase, ejecutar el subagente `security-reviewer` y anotar su veredicto en la bitácora.
+
+## Frontend (hoy en la raíz; pasa a `frontend/` al iniciar la Fase 1)
+
+- Verificar antes de entregar: `npm test`, `npm run lint`, `npm run build:demo`, `npm audit`.
+  `npm run build` FALLA a propósito con el mock activo: verificarlo.
+- Código solo para la demo: condicionarlo con el literal `import.meta.env.VITE_USE_MOCK !== 'false'` en el propio módulo.
+- Todo endpoint de admin nuevo va en `ADMIN_ENDPOINTS` (`roles.test.ts`) y tiene su prueba de 403 en el backend.
+- Componentes y servicios: seguir `docs/03` (Capa de Servicios, DTO `snake_case`, mappers, `ApiError`).
+- Al agregar dependencias, recordar al usuario ejecutar `npm install`.
+
+## Backend (`backend/`, desde la Fase 1)
+
+- Convenciones: skill `spring-convenciones`. El contrato de la API está en la sección 1 de `docs/plan-backend.md`.
+- Verificar antes de entregar: `./mvnw verify` (pruebas + build) dentro de `backend/`.
+- Consultas de métricas e índices: skill `sql-performance`.
+- Cualquier recurso de AWS: skill `aws-costos` ANTES de crearlo.
+
+## Al cerrar cada fase
+
+1. Verificaciones del frontend y del backend en verde.
+2. Subagente `security-reviewer`.
+3. Entrada en `docs/07-bitacora.md` (fecha, fase, archivos, decisiones y por qué, pruebas con resultado, pendientes, hash del commit).
+4. Skill `explicar-fase` (entrada en `docs/aprendizajes.md`).
+5. Marcar la fase en el roadmap de `docs/01-contexto-producto.md` y en `docs/plan-backend.md`.
+6. Skill `revisar-antes-de-push` y commit.
 
 ## Estado actual
 
-- Leer primero `docs/prompt-portafolio.md` (objetivo, reglas y fases) y `docs/plan-backend.md`. El repo `jeyson4013/inmobiliaria-medellin` NO se toca (este es una copia independiente).
-- MVP frontend completo (Fases 1–7 + 8: auth y roles en modo demo). Próximo: **Fase 0 (diagnóstico del backend)**, con aprobación. Marca: Guayacán Inmobiliaria.
-- Arquitectura: backend Java 25 + Spring Boot 4 + PostgreSQL (reemplaza a FastAPI). NO construir backend sin aprobación.
-- Mantener `docs/aprendizajes.md` (una entrada por fase con 3 preguntas de entrevista).
-- Otra sesión de Claude audita el trabajo: mantener docs/ y `docs/07-bitacora.md` al día (entrada por fase con hash de commit).
-- Repo: GitHub `jeyson4013/inmobiliaria-portafolio` (rama main). Commit/push solo cuando el usuario lo pida.
-- Hook activo: bloquea leer, editar o mencionar en comandos `.env*` (salvo `.env.example`). Nunca leer `.env.local`. Al cerrar cada fase, ejecutar el subagente `security-reviewer`.
-- Antes de entregar cambios: `npm test`, `npm run build:demo` (con el mock, `npm run build` FALLA a propósito; verificarlo), `npm run lint`, `npm audit`, responsive (320–1920 px) y accesibilidad (axe).
-- Código solo para la demo: condicionarlo con el literal `import.meta.env.VITE_USE_MOCK !== 'false'` en el propio módulo (si no, queda en el bundle de producción). Todo endpoint de admin nuevo va en `ADMIN_ENDPOINTS` (`roles.test.ts`).
-- Al agregar dependencias, recordar al usuario ejecutar `npm install`.
-- Mapas: Google Maps (decidido, key y Map ID en .env.local). Diseño: dirección B.
-- Pendiente del usuario: nombre real, logo, WhatsApp, correo, datos legales.
+- Fase 0 cerrada (plan aprobado, commit `a688a5e`). `CLAUDE.md` y skills creados (2026-12-08).
+- Las skills son locales (ignoradas por git): no hacer commit de `.claude/skills/`, `docs/skills/` ni `docs/skills.md`.
+- **Pendiente antes de la Fase 1:** mover `docs/skills/` a `.claude/skills/` (sin commit) y
+  actualizar `.claude/agents/security-reviewer.md` de FastAPI/Argon2/Pydantic/pytest a Spring Security/BCrypt/Bean Validation/`./mvnw verify`.
+  Ambos requieren escribir en `.claude/`, que solo se puede hacer desde Claude Code local (VS Code) o a mano.
+- Próximo: **Fase 1 (backend base)**, con aprobación. Primer paso: mover el frontend a `frontend/` con `git mv`.
+- Mapas: Google Maps (key y Map ID en `.env.local`, que nunca se lee). Diseño: dirección B "Medellín cálida".
