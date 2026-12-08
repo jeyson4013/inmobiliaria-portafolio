@@ -51,7 +51,19 @@
 - [ ] F9 · Agendamiento de visitas (user) — modo demo.
 - [ ] F10 · Agenda del administrador — modo demo.
 - [ ] F11 · Dashboard de KPIs del administrador — modo demo.
-- [ ] Backend FastAPI + PostgreSQL (opción A) — se construye cuando se venda el producto.
+- [ ] ~~Backend FastAPI + PostgreSQL~~ → reemplazado por Java 25 + Spring Boot 4 + PostgreSQL (2026-12-08).
+
+### Roadmap del backend (detalle en `docs/plan-backend.md`)
+
+- [x] B0 · Diagnóstico y plan (2026-12-08): monolito modular + Lambda, carpetas `frontend/` + `backend/`, Maven, rate limit en memoria.
+- [ ] B1 · Backend base (Spring Boot, PostgreSQL, Flyway, OpenAPI, errores).
+- [ ] B2 · Seguridad (OWASP): JWT, roles, BCrypt, CORS, rate limit.
+- [ ] B3 · Conectar el frontend (3a), visitas del usuario (3b), agenda del admin (3c).
+- [ ] B4 · Dashboard con SQL avanzado y optimización.
+- [ ] B5 · Pruebas y CI/CD.
+- [ ] B6 · Eventos (SQS + Lambda en LocalStack).
+- [ ] B7 · Despliegue en AWS con costo mínimo.
+- [ ] B8 · Kubernetes local (opcional).
 
 Detalle de F8–F11: `docs/06-prompt-fase-8-en-adelante.md`. Historial de cambios: `docs/07-bitacora.md`.
 

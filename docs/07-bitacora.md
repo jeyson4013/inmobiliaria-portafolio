@@ -198,4 +198,16 @@ Nota: el bundle principal de la demo creció unos 28 kB (≈ 8 kB gzip) respecto
 - **Docs nuevos:** `docs/prompt-portafolio.md`, `docs/plan-backend.md` (borrador; se completa en la Fase 0) y `docs/aprendizajes.md`.
 - **Pendiente (pedido del usuario):** entre la Fase 0 y la Fase 1, crear un `CLAUDE.md` nuevo y las skills de `.claude/skills/` (ver `docs/plan-backend.md`).
 - **Notas:** el correo personal del autor aparece en los commits; el usuario decide si usa el correo `noreply` de GitHub para los commits nuevos. Para el mapa, crear una llave de Google Maps propia de este repo, restringida por dominio.
-- Commit: pendiente (primer push con aprobación del usuario).
+- Commit: `83f4b83` — `chore: repo nuevo, revisión de secretos y documentación del backend` (primer push a `inmobiliaria-portafolio`, 2026-12-08).
+
+---
+
+## 2026-12-08 · Fase 0 · Diagnóstico y plan del backend
+
+- **Archivos:** `docs/plan-backend.md` (plan completo), `docs/aprendizajes.md` (entrada de la Fase 0), `docs/01-contexto-producto.md` (roadmap del backend). Sin código.
+- **Diagnóstico:** el frontend ya define el contrato de la API (`property.dto.ts`, `auth.dto.ts`, `lead.http.ts`, `httpClient.ts`). El backend debe cumplirlo: `snake_case`, `/api/v1`, paginación `{items,total,page,page_size}`, 422 con `field_errors`, 429 con `Retry-After`, refresh en cookie `HttpOnly` con rotación y CSRF.
+- **Hallazgos:** la Fase 3 se divide en 3a/3b/3c porque las pantallas de visitas y agenda no existen; hace falta `POST /events` para las métricas; la cookie `SameSite=Strict` obliga a servir sitio y API con el mismo dominio en AWS (Fase 7); la doble reserva se garantiza con un índice único parcial.
+- **Decisiones del usuario (todas las recomendadas):** D1 carpetas `frontend/` + `backend/` + `lambdas/` + `infra/`; D2 monolito modular + Lambda desacoplada por SQS; D3 Maven; D4 rate limit en memoria (Bucket4j, una instancia; limitación documentada).
+- **Decidido por el prompt:** BCrypt (en lugar de Argon2 de `docs/02`; se actualiza en la Fase 2).
+- **Pruebas:** no aplica (fase sin código).
+- Commit: pendiente.
