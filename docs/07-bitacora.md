@@ -266,7 +266,10 @@ Nota: el bundle principal de la demo creció unos 28 kB (≈ 8 kB gzip) respecto
   - El esquema y la semilla se ejecutaron en PostgreSQL 17 real (PGlite + `unaccent`): carga idempotente, búsqueda sin tildes y 6 restricciones rechazando datos inválidos.
   - Los valores esperados de las pruebas se calcularon contra esa base de datos.
   - Sintaxis de los 46 archivos Java OK con `javac`.
-- **No verificado aún:** compilación completa y `mvn verify`. El entorno de Claude no tiene acceso a Maven Central, JDK 25 ni Docker. Lo ejecuta el usuario.
+- **Verificado en la máquina del usuario (2026-12-08):**
+  - `docker compose up --build`: compila, Flyway aplica `V1` y la semilla, Hibernate valida el esquema, arranca en ~7 s, health `UP`.
+  - 15 llamadas reales a la API (catálogo, filtros, orden, búsqueda sin tildes, paginación, 422/404, leads, OpenAPI): todas con el resultado esperado.
+  - `mvn verify` en Docker (JDK 25 + Testcontainers): **21 pruebas unitarias y 13 de integración en verde, BUILD SUCCESS**, sin advertencias del compilador (2 min 40 s).
 - **Parte del usuario:** `V2__visitas.sql` + entidad `Visit` (guía local en `docs/notas/`).
 - Commit: ver `git log` de la rama `fase-1-backend`.
 

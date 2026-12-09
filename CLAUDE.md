@@ -75,6 +75,7 @@ Repo: `jeyson4013/inmobiliaria-portafolio`, rama `main`. El repo `jeyson4013/inm
   actualizar `.claude/agents/security-reviewer.md` de FastAPI/Argon2/Pydantic/pytest a Spring Security/BCrypt/Bean Validation/`./mvnw verify`.
   Ambos requieren escribir en `.claude/`, que solo se puede hacer desde Claude Code local (VS Code) o a mano.
 - **Fase 1 en curso** (rama `fase-1-backend`): frontend movido a `frontend/` (en `main`); backend base escrito.
-  Pendiente: compilar y pasar `mvn verify` en la máquina del usuario, y la parte del usuario (`visits`,
-  guía local en `docs/notas/`). Al pasar todo: cerrar la fase y fusionar en `main`.
+  Compila y `mvn verify` pasa (34 pruebas). Pendiente: la parte del usuario (`visits`, guía local en `docs/notas/`)
+  y la revisión de seguridad. Al pasar todo: cerrar la fase y fusionar en `main`.
+- Pruebas sin JDK local: `mvn verify` dentro de Docker (comando en el README, con caché `maven-repo`).
 - Mapas: Google Maps (key y Map ID en `.env.local`, que nunca se lee). Diseño: dirección B "Medellín cálida".

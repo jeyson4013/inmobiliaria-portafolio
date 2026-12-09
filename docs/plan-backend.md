@@ -231,8 +231,8 @@ Versiones fijadas en la Fase 1 (2026-12-08): Spring Boot **4.2.0**, Java 25, spr
   - `explicar-fase`: resumen de lo aprendido al cerrar cada fase.
   - Hecho el 2026-12-08. Las skills son locales (en `.gitignore`, no se suben). Falta moverlas de `docs/skills/` a `.claude/skills/` y actualizar el subagente `security-reviewer` (ver `CLAUDE.md`).
 - [x] Mover el frontend a `frontend/` (D1 = A), commit `876189c`.
-- [ ] **Fase 1 en curso:** backend base escrito en la rama `fase-1-backend`. Falta compilarlo y pasar `mvn verify`
-      (el entorno de Claude no tiene acceso a Maven Central ni JDK 25) y la tabla y entidad de `visits`.
+- [ ] **Fase 1 en curso:** backend base en la rama `fase-1-backend`, compilado y con `mvn verify` en verde
+      (34 pruebas). Falta la tabla y entidad de `visits` y la revisión de seguridad.
 - [ ] **Fases 1–8:** según la sección 7, una por una y con aprobación.
 
 ## 10. Capacidades técnicas y dónde queda la evidencia

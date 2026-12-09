@@ -56,7 +56,7 @@ mvn verify        # con JDK 25 y Maven 3.9 instalados
 Sin JDK local, solo con Docker:
 
 ```powershell
-docker run --rm -v "${PWD}\backend:/app" -v /var/run/docker.sock:/var/run/docker.sock `
+docker run --rm -v "${PWD}\backend:/app" -v maven-repo:/root/.m2 -v /var/run/docker.sock:/var/run/docker.sock `
   -e TESTCONTAINERS_HOST_OVERRIDE=host.docker.internal -w /app maven:3.9-eclipse-temurin-25 mvn -B verify
 ```
 
