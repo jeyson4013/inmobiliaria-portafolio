@@ -44,3 +44,6 @@ docs/notas/
 
 # Backend (Maven)
 target/
+
+# Salidas de comandos locales (logs de Docker y pruebas)
+*-log.txt
