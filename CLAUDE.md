@@ -57,6 +57,20 @@ Repo: `jeyson4013/inmobiliaria-portafolio`, rama `main`. El repo `jeyson4013/inm
 - Consultas de métricas e índices: skill `sql-performance`.
 - Cualquier recurso de AWS: skill `aws-costos` ANTES de crearlo.
 
+## Flujo de trabajo con superpowers (desde 2026-12-10)
+
+Las skills de superpowers marcan el proceso; las reglas de este archivo tienen prioridad sobre ellas.
+
+| Momento | Skill | Cómo se aplica aquí |
+|---|---|---|
+| Inicio de una fase o funcionalidad nueva | `brainstorming` | Diseño y opciones antes de código. Solo las preguntas necesarias, y opciones para las decisiones grandes |
+| Plan de la fase | `writing-plans` | Plan detallado por fase en `docs/planes/`; `docs/plan-backend.md` sigue siendo el plan general |
+| Implementación | `test-driven-development` + `executing-plans` | Prueba primero. Ejecución en esta sesión; subagentes solo si el usuario lo pide |
+| Algo falla | `systematic-debugging` | Causa raíz antes de proponer arreglos |
+| Antes de decir "listo" o hacer commit | `verification-before-completion` + skill `revisar-antes-de-push` | Evidencia (salida de pruebas y build) antes de afirmar que funciona |
+| Cierre de fase | `requesting-code-review` + subagente `security-reviewer` | Revisión de código y de seguridad antes de fusionar |
+| Fusionar la rama de la fase | `finishing-a-development-branch` | Una rama por fase (`fase-N-...`) que se fusiona en `main` al cerrar. Sin worktrees |
+
 ## Al cerrar cada fase
 
 1. Verificaciones del frontend y del backend en verde.
